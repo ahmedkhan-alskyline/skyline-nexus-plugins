@@ -5,7 +5,7 @@ description: "Give a shop owner a short daily summary from Skyline Nexus ERP: sa
 
 # Today at a glance
 
-Only read, never save anything.
+The steps below only read.
 
 1. `sales_summary` for today, and for the same weekday last week to compare.
 2. `check_stock` with `low_only` set to true: name at most five products.

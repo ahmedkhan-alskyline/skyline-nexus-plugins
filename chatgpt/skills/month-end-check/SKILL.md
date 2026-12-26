@@ -5,7 +5,7 @@ description: "Check a month before closing it in Skyline Nexus ERP: trial balanc
 
 # Month-end check
 
-Ask for the month and the branch if the user did not name them. Then work through these steps and only read, never post.
+Ask for the month and the branch if the user did not name them. These seven steps only read.
 
 1. `list_fiscal_periods`: is the month open, soft closed or locked?
 2. `trial_balance` with `from` and `as_of`: do debit and credit agree? Name the difference if they do not.

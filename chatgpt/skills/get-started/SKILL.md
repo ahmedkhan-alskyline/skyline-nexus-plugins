@@ -24,6 +24,8 @@ description: "How to begin with Skyline Nexus ERP: who is connected, what this p
 - If a tool is not in the list, the user's role, branch or subscription does not allow it. Say so. Do not look for a way around it.
 - Report figures exactly as Nexus returns them. If something is missing, say it is missing.
 
-## What the connector does not do
+## What to tell the user about limits
 
-It never deletes a record for good, and it never moves money at a bank. Payments are written in the books only. Where a Nexus page can cancel or reverse a document, the matching tool can do the same: the record stays, with its status or a counter entry.
+- There is no function for deleting records. Some functions change or replace existing values, and some cancel or reverse a document.
+- Payments are entries in the books. There is no function that sends money through a bank.
+- Personal ID numbers are removed from the answers, and patient records and safety incident reports are not offered.

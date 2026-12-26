@@ -19,7 +19,7 @@ You can write in English, Arabic, Urdu, Hindi, Bengali, Malayalam or any other l
 |---|---|
 | get-started | Shows who you are signed in as and what you can do |
 | enter-supplier-bill | Reads a bill, compares the total, enters it and adds the stock |
-| make-invoice-or-quotation | Shows the total first, then makes the document |
+| make-invoice-or-quotation | Works out the total, then makes the document |
 | record-expense | Records fuel, rent, repairs and similar costs |
 | today-at-a-glance | Short daily summary for the owner |
 | collect-overdue | Who owes what, how old it is, and the follow-up |
@@ -32,9 +32,18 @@ The plugin uses one connector, Skyline Nexus, which is part of this plugin and d
 
 When you sign in you choose Read only or Read and work. You can change this, or disconnect, at any time in Nexus: menu under your name, then AI assistants.
 
-## Safety
+## What it can change
 
-Claude shows you the amounts and asks before it saves, issues, pays, approves, cancels or sends anything. Records are never deleted for good. No money is moved at a bank: payments are only written in the books. Patient records and government identity numbers are not available.
+With Read only, the connector offers no function that changes your company's records. With Read and work, it can create, change, approve, issue, cancel and reverse documents, record payments in the books and send documents by email, as far as your Nexus role allows. These are real entries in your company's books.
+
+- **Asking first:** the skills and the tool descriptions tell Claude to show you what will happen and to wait for your yes. Nexus itself does not check that you were asked. Keep tool approval on in Claude, and check the amounts.
+- **Deleting:** there is no function for deleting records. Some functions replace existing values, for example a price or an attendance day.
+- **Money:** payments are entries in the books. There is no function that sends money through a bank.
+- **Not included:** patient records and safety incident reports. Personal ID, iqama, passport and GOSI numbers are removed from the answers of the connector.
+
+## What is stored
+
+Records you create or change are stored in your company's Nexus account, like records made on the Nexus screens. Nexus also keeps the connection and a log of each request: the function, the result, the time and the network address. See the [privacy policy](https://alskyline.com/privacy-policy).
 
 ## If something does not work
 
