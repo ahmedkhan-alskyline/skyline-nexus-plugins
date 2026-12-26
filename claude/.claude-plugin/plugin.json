@@ -18,7 +18,7 @@
     "inventory",
     "invoicing"
   ],
-  "icon": "./logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://nexus.alskyline.com/guides/connect-any-ai-assistant-to-skyline-nexus-erp",
   "supportUrl": "https://nexus.alskyline.com/contact",
   "privacyPolicyUrl": "https://alskyline.com/privacy-policy",
