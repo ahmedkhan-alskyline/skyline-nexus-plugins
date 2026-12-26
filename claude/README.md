@@ -28,7 +28,7 @@ You can write in English, Arabic, Urdu, Hindi, Bengali, Malayalam or any other l
 
 ## Data and access
 
-The plugin uses one connector, Skyline Nexus, which is part of this plugin and declared in its `.mcp.json`. It is run by Skyline Industrial Solution. The plugin has no scripts, no hooks and no other servers. Your requests go to your own company's Nexus account after you sign in with your Nexus user.
+The plugin uses one connector, Skyline Nexus, which is part of this plugin and is run by Skyline Industrial Solution. It contacts no other service. Your requests go to your own company's Nexus account after you sign in with your Nexus user.
 
 When you sign in you choose Read only or Read and work. You can change this, or disconnect, at any time in Nexus: menu under your name, then AI assistants.
 

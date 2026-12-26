@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "skyline-nexus-erp",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Enter supplier bills, invoices and expenses, and check sales, stock and VAT in Skyline Nexus ERP, as yourself and within your role.",
   "author": {
     "name": "Skyline Industrial Solution",
