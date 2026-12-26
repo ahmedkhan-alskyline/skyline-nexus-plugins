@@ -1,0 +1,26 @@
+{
+  "name": "skyline-nexus-erp",
+  "displayName": "Skyline Nexus ERP",
+  "version": "1.1.0",
+  "description": "Enter supplier bills, invoices and expenses, and check sales, stock and VAT in Skyline Nexus ERP, as yourself and within your role.",
+  "author": {
+    "name": "Skyline Industrial Solution",
+    "email": "sales@alskyline.com",
+    "url": "https://alskyline.com"
+  },
+  "homepage": "https://nexus.alskyline.com",
+  "license": "Proprietary",
+  "keywords": [
+    "erp",
+    "accounting",
+    "vat",
+    "zatca",
+    "inventory",
+    "invoicing"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://nexus.alskyline.com/guides/connect-any-ai-assistant-to-skyline-nexus-erp",
+  "supportUrl": "https://nexus.alskyline.com/contact",
+  "privacyPolicyUrl": "https://alskyline.com/privacy-policy",
+  "termsOfServiceUrl": "https://alskyline.com/terms"
+}

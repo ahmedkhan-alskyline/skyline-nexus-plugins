@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "skyline-nexus": {
+      "type": "streamable-http",
+      "url": "https://nexus.alskyline.com/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://nexus.alskyline.com/mcp-oauth/authorize",
+            "tokenUrl": "https://nexus.alskyline.com/api/mcp-oauth/token",
+            "registrationUrl": "https://nexus.alskyline.com/api/mcp-oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "skyline-nexus": {
+      "type": "http",
+      "url": "https://nexus.alskyline.com/api/mcp"
+    }
+  }
+}

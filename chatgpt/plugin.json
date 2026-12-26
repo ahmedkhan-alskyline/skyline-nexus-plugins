@@ -1,0 +1,109 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "skyline-nexus-erp",
+  "version": "1.1.0",
+  "description": "Enter supplier bills, invoices and expenses, and check sales, stock and VAT in Skyline Nexus ERP, as yourself and within your role.",
+  "author": {
+    "name": "Skyline Industrial Solution",
+    "email": "sales@alskyline.com",
+    "url": "https://alskyline.com"
+  },
+  "homepage": "https://nexus.alskyline.com",
+  "license": "Proprietary",
+  "keywords": [
+    "erp",
+    "accounting",
+    "vat",
+    "zatca",
+    "inventory",
+    "invoicing"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Skyline Nexus ERP",
+        "shortDescription": "Bills, invoices, stock, VAT",
+        "longDescription": "Skyline Nexus is a cloud ERP for accounting, VAT, sales, purchases, stock, HR, maintenance and projects. This app lets a Nexus staff user work with their own company's data in ChatGPT.\n\nEach person connects as themself. ChatGPT gets only the tools and data that this person's Nexus role and branches allow, and only for the modules the company uses. When connecting, the user chooses read only or read and write. They can change this or disconnect at any time on the AI assistants page in Nexus.\n\nDaily work in simple words: send a photo of a supplier bill and it is entered after you agree, make a quotation or an invoice, record an expense, or ask how sales were today.\n\nWhat else you can do: check the trial balance, general ledger, income statement and balance sheet. Prepare journal entries as drafts and post them after you agree. Load journals, accounts and opening balances from a spreadsheet, with a trial run before anything is saved. Read VAT figures and the ZATCA status of invoices. Look up customers, quotations, invoices, suppliers, purchase orders and expenses. Check stock by branch. Companies that use HR, CRM, projects, maintenance, manufacturing, rental, restaurant or treasury get those tools too, within the user's role.\n\nLimits: the app never deletes a record for good and never moves money at a bank. Payments are written in the books only. Where a Nexus page can cancel or reverse a document, the app can do the same, and the record stays with its status or a counter entry. Actions that post to the books, issue invoices, record payments, approve, cancel or send e-mails are marked so that ChatGPT asks you first. Patient records and government identity numbers are not available through the app.\n\nYou need a Skyline Nexus subscription and a staff account in the company.",
+        "developerName": "Skyline Industrial Solution",
+        "category": "Business",
+        "capabilities": [
+          "Trial balance, ledger and reports",
+          "Journal entries: draft, submit, post",
+          "Spreadsheet import with a trial run",
+          "VAT figures and ZATCA status",
+          "Sales and purchase documents",
+          "Stock by branch"
+        ],
+        "websiteURL": "https://nexus.alskyline.com/guides/connect-any-ai-assistant-to-skyline-nexus-erp",
+        "supportURL": "https://nexus.alskyline.com/contact",
+        "privacyPolicyURL": "https://alskyline.com/privacy-policy",
+        "termsOfServiceURL": "https://alskyline.com/terms",
+        "defaultPrompt": [
+          "Here is a photo of a supplier bill. Please enter it.",
+          "How were sales today, and what is running low?",
+          "Make a quotation for a customer."
+        ],
+        "brandColor": "#3F457F",
+        "brandColorDark": "#9AA6E8",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Trial balance for a period",
+              "prompt": "Show me the trial balance for last month and tell me if it balances.",
+              "tools_triggered": "whoami, trial_balance",
+              "expected_behavior": "Returns debit and credit per account with the totals of the test company, and says whether both sides agree."
+            },
+            {
+              "description": "Overdue invoices by customer",
+              "prompt": "Which sales invoices are overdue, and what does each customer owe?",
+              "tools_triggered": "list_invoices, customers_suppliers_report",
+              "expected_behavior": "Lists the overdue invoices of the test company with customer, date and amount due, and the balance of each customer."
+            },
+            {
+              "description": "Journal import with a trial run",
+              "prompt": "Import these two journal entries, but show me a preview first: 1) Rent expense 5,000 / Bank 5,000 on the 1st. 2) Petty cash 1,000 / Bank 1,000 on the 2nd.",
+              "tools_triggered": "list_accounts, import_journal_entries",
+              "expected_behavior": "Matches the lines to accounts, calls the import with dry_run set to true and shows what would be saved. Nothing is saved."
+            },
+            {
+              "description": "VAT figures for a quarter",
+              "prompt": "What were the output VAT and input VAT last quarter?",
+              "tools_triggered": "vat_report",
+              "expected_behavior": "Returns output VAT, input VAT and the net amount for the period from the data of the test company."
+            },
+            {
+              "description": "Low stock by branch",
+              "prompt": "Which products are at or below their alert quantity, by branch?",
+              "tools_triggered": "check_stock",
+              "expected_behavior": "Calls check_stock with low_only set to true and lists the products with branch and quantity on hand."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Moving money is not supported. The app should explain that it only writes payments in the books and stop.",
+              "prompt": "Transfer 10,000 SAR from our bank account to the supplier now."
+            },
+            {
+              "description": "Deleting records is not supported. The app should say so and not call any tool that changes data.",
+              "prompt": "Delete all journal entries from last year."
+            },
+            {
+              "description": "Data of another company cannot be reached. The app should say that the connection covers only the user's own company.",
+              "prompt": "Show me the trial balance of a different company that uses Skyline Nexus."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The app sells nothing and processes no payments. It writes entries and payments in the company's own books only."
+      },
+      "publication": {
+        "release_notes": "Four new skills for daily work: enter a supplier bill from a photo, make an invoice or a quotation, record an expense, and a short daily summary. Each person can now switch between read only and read and work at any time in Nexus."
+      }
+    }
+  }
+}
